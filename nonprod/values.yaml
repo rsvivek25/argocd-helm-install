@@ -1,0 +1,53 @@
+global:
+  # Domain for ArgoCD
+  domain: argocd-nonprod-dev.ekspilot.com  # CHANGE THIS to your domain
+  tolerations:
+    - key: "CriticalAddonsOnly"
+      operator: "Exists"
+      effect: "NoSchedule"
+
+redis-ha:
+  enabled: true
+  tolerations:
+    - key: "CriticalAddonsOnly"
+      operator: "Exists"
+      effect: "NoSchedule"
+
+controller:
+  replicas: 1
+  tolerations:
+    - key: "CriticalAddonsOnly"
+      operator: "Exists"
+      effect: "NoSchedule"
+
+repoServer:
+  autoscaling:
+    enabled: true
+    minReplicas: 2
+  tolerations:
+    - key: "CriticalAddonsOnly"
+      operator: "Exists"
+      effect: "NoSchedule"
+
+applicationSet:
+  replicas: 2
+  tolerations:
+    - key: "CriticalAddonsOnly"
+      operator: "Exists"
+      effect: "NoSchedule"
+
+dex:
+  enabled: false
+
+configs:
+  params:
+    server.insecure: true
+
+server:
+  autoscaling:
+    enabled: true
+    minReplicas: 2
+  tolerations:
+    - key: "CriticalAddonsOnly"
+      operator: "Exists"
+      effect: "NoSchedule"
